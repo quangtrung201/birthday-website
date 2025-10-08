@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lời Chúc Sinh Nhật</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffe6e6, #ffd6e6);
+      color: #000000;
+      font-family: 'Playfair Display', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      position: relative;
+      opacity: 0;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .content {
+      text-align: left;
+      z-index: 2;
+      max-width: 90%;
+      width: 100%;
+      padding-top: 20px;
+    }
+    p {
+      font-size: clamp(20px, 4vw, 28px);
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+      margin: 20px 0;
+      line-height: 1.7;
+      opacity: 0;
+    }
+    #p1 {
+      font-weight: 700;
+    }
+    #p6 .signature {
+      display: block;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 700;
+      margin-top: 15px;
+      color: #8B0000;
+    }
+    #nextBtn {
+      margin: 20px auto;
+      padding: 12px 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 4vw, 24px);
+      color: #FFD700;
+      background: rgba(139, 0, 0, 0.8);
+      border: 2px solid #FFD700;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.4s;
+      display: none;
+    }
+    #nextBtn:hover {
+      transform: scale(1.05);
+    }
+    @media screen and (max-width: 600px) {
+      p { font-size: clamp(18px, 3.5vw, 22px); }
+      .content { padding-top: 15px; }
+      #p6 .signature { font-size: clamp(20px, 4vw, 26px); }
+    }
+    @media screen and (min-width: 1200px) {
+      p { font-size: clamp(22px, 2.5vw, 30px); }
+      #p6 .signature { font-size: clamp(24px, 3vw, 34px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="heartsCanvas"></canvas>
+  <div class="content">
+    <p id="p1"></p>
+    <p id="p2"></p>
+    <p id="p3"></p>
+    <p id="p4"></p>
+    <p id="p5"></p>
+    <p id="p6"></p>
+    <button id="nextBtn" onclick="transitionToLove()">Tiếp theo</button>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script>
+    anime({
+      targets: 'body',
+      opacity: [0, 1],
+      duration: 800,
+      easing: 'easeInQuad'
+    });
+
+    const paragraphs = [
+      "Chào em, cô gái nhỏ bé mà đáng yêu nhất của anh!",
+      "Hôm nay là một ngày thật đặc biệt, ngày mà cách đây 24 năm, một thiên thần nhỏ nhắn, xinh xắn đã được sinh ra tại vùng đất Anh Sơn mộng mơ, mang theo ánh sáng và niềm vui đến cho thế giới này. Em – cô gái với nụ cười rạng rỡ như ánh nắng ban mai, đôi mắt lấp lánh như những vì sao, đã làm trái tim anh rung động từ khoảnh khắc đầu tiên. Anh muốn gửi đến em những lời chúc tốt đẹp nhất từ tận đáy lòng, không chỉ hôm nay mà còn cho tất cả những ngày tháng đẹp đẽ sắp tới trong cuộc đời em.",
+      "Chúc em luôn mạnh khỏe, để mỗi ngày trôi qua đều tràn đầy năng lượng và niềm hạnh phúc. Chúc em luôn xinh đẹp, không chỉ bởi vẻ ngoài rạng ngời mà còn bởi trái tim ấm áp, nhân hậu và tình yêu thương vô bờ mà em dành cho mọi người xung quanh. Chúc em gặp thật nhiều may mắn, để mọi ước mơ, hoài bão của em đều được chắp cánh, bay xa và trở thành hiện thực. Và hơn hết, chúc em luôn giữ được sự lạc quan, sự đáng yêu và tinh thần mạnh mẽ để vượt qua mọi thử thách trong cuộc sống.",
+      "Cảm ơn em, vì đã bước vào cuộc đời anh như một món quà quý giá nhất mà anh được ban tặng. Cảm ơn em đã luôn ở bên anh, dịu dàng chăm sóc, lo lắng cho anh bằng tất cả tình yêu chân thành và nồng ấm. Những khoảnh khắc bên em, dù là những giây phút giản dị hay những kỷ niệm khó quên, đều là những viên ngọc quý giá mà anh trân trọng hơn bất kỳ điều gì. Em không chỉ là người yêu, mà còn là người bạn đồng hành, người truyền cảm hứng để anh trở thành phiên bản tốt hơn của chính mình.",
+      "Sắp tới, hành trình của chúng ta sẽ bước sang một trang mới – ngày anh và em cùng nhau xây dựng tổ ấm, cùng chèo lái con thuyền mang tên 'Gia Đình'. Anh hứa sẽ luôn nắm chặt tay em, cùng em vượt qua mọi sóng gió, cùng nhau vun đắp một tương lai ngập tràn yêu thương, tiếng cười và hạnh phúc. Anh mong rằng mỗi ngày bên nhau, chúng ta sẽ cùng viết nên những câu chuyện đẹp, để sau này khi nhìn lại, em và anh đều mỉm cười vì đã cùng nhau đi qua một hành trình thật ý nghĩa.",
+      "Hôm nay, trong ngày sinh nhật đặc biệt này, anh chỉ muốn nói rằng em là người anh yêu thương nhất, là niềm tự hào và hạnh phúc lớn nhất trong cuộc đời anh. Hãy luôn rạng rỡ như bông hoa hướng dương giữa cánh đồng, và hãy để anh được là ánh nắng luôn bên cạnh, sưởi ấm và che chở cho em. Chúc em có một ngày sinh nhật thật vui vẻ, ngập tràn niềm hạnh phúc và những khoảnh khắc đáng nhớ, bởi vì em xứng đáng với tất cả những điều tuyệt vời nhất trên thế gian này.<br>Mãi yêu em,<br>Người yêu của em<br><span class='signature'>HOÀNG QUANG TRUNG</span>"
+    ];
+
+    function typeParagraph(index) {
+      const element = document.getElementById(`p${index + 1}`);
+      let charIndex = 0;
+      element.innerHTML = '';
+      element.style.opacity = 1;
+
+      function type() {
+        if (charIndex < paragraphs[index].length) {
+          element.innerHTML = paragraphs[index].substring(0, charIndex + 1);
+          charIndex++;
+          setTimeout(type, 30);
+        } else if (index + 1 < paragraphs.length) {
+          setTimeout(() => typeParagraph(index + 1), 500);
+        } else {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.style.display = 'block';
+          anime({
+            targets: nextBtn,
+            opacity: [0, 1],
+            scale: [0.8, 1],
+            duration: 500,
+            easing: 'easeOutQuad'
+          });
+        }
+      }
+      type();
+    }
+
+    setTimeout(() => typeParagraph(0), 800);
+
+    const canvas = document.getElementById('heartsCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Heart {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.size = Math.random() * 12 + 6;
+        this.velocity = {
+          x: Math.random() * 1.5 - 0.75,
+          y: -(Math.random() * 2.5 + 1.5)
+        };
+        this.alpha = 1;
+        this.angle = Math.random() * Math.PI * 2;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y + this.size * 0.3);
+        for (let t = 0; t <= Math.PI * 2; t += 0.1) {
+          const tx = this.size * 16 * Math.pow(Math.sin(t), 3);
+          const ty = this.size * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          ctx.lineTo(this.x + tx / 16, this.y - ty / 16);
+        }
+        ctx.fillStyle = '#DC143C';
+        ctx.fill();
+        ctx.restore();
+      }
+      update() {
+        this.x += this.velocity.x;
+        this.y += this.velocity.y;
+        this.alpha -= 0.004;
+        this.angle += 0.05;
+      }
+    }
+
+    let hearts = [];
+    function createHeart() {
+      if (Math.random() < 0.06) {
+        hearts.push(new Heart());
+      }
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      createHeart();
+      hearts.forEach(heart => {
+        heart.update();
+        heart.draw();
+      });
+      hearts = hearts.filter(heart => heart.alpha > 0);
+      requestAnimationFrame(animateHearts);
+    }
+
+    animateHearts();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    function transitionToLove() {
+      anime({
+        targets: 'body',
+        opacity: [1, 0],
+        duration: 800,
+        easing: 'easeOutQuad',
+        complete: () => {
+          window.location.href = '/love';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
